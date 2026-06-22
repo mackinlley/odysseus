@@ -2451,6 +2451,8 @@ function initializeEventListeners() {
     applyTextEmojis(state['text-emojis'] === true);
     // Hide thinking sections toggle (show-thinking: checked=show, unchecked=hide)
     document.body.classList.toggle('hide-thinking', state['show-thinking'] === false);
+    // Add padding around chat area (wide-chat: checked=wide, unchecked=compact)
+    document.body.classList.toggle('compact-chat', state['chat-compact'] === true);
   }
 
   // Rearrange toggles in session/model sort dropdowns
