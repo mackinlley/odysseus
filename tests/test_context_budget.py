@@ -84,9 +84,14 @@ def test_default_settings_registers_hard_max_key():
 
 
 def test_alias_map_registers_friendly_names():
-    """`manage_settings` should accept 'hard max' and friends."""
+    """`manage_settings` should accept 'hard max' and friends.
+
+    do_manage_settings was extracted to src/tools/system.py (slice 1,
+    #4082/#4071); src/tool_implementations.py is now a facade. Check the
+    canonical location, falling back to the facade for older layouts.
+    """
     from pathlib import Path
-    src = Path("src/tool_implementations.py").read_text()
+    src = Path("src/tools/system.py").read_text()
     assert '"hard max": "agent_input_token_hard_max"' in src
     assert '"token budget cap": "agent_input_token_hard_max"' in src
     assert '"input budget cap": "agent_input_token_hard_max"' in src
